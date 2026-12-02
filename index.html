@@ -24,38 +24,60 @@
         <span class="conv-varies">USD/CHF 0.9898 <span>+</span>0.13%</span>
       </div>
     </nav>
-    <div class="check-rate">check the rate</div>
-    <div class="grid">
-      <div class="wrap-cours1">
-        <div class="cours1">
-          <div class="send">SEND</div>
-          <div class="cours-rest">
-            <div class="value1"><span>1500</span></div>
-            <div class="drop-menu">DROP</div>
+    <div class="container">
+      <div class="pseudo-header">check the rate</div>
+      <div class="grid">
+        <div class="wrap-cours1">
+          <div class="cours">
+            <div class="send">SEND</div>
+            <div class="cours-rest">
+              <div class="value1"><span>1500</span></div>
+              <div class="drop-menu">
+                <select name="valuta1" id="valuta1">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="CHF">CHF</option>
+                  <option value="JPY">JPY</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="exchange">
-        <button class="btn-exc"></button>
-      </div>
-      <div class="wrap-cours1">
-        <div class="cours2">
-          <div class="send">SEND</div>
-          <div class="cours-rest">
-            <div class="value1"><span>1000</span></div>
-            <div class="drop-menu">DROP</div>
+        <div class="exchange">
+          <button class="btn-exc">
+            <img id="arrows" src="icons/transfer.png" />
+          </button>
+        </div>
+        <div class="wrap-cours1">
+          <div class="cours">
+            <div class="send">SEND</div>
+            <div class="cours-rest">
+              <div class="value1"><span>1000</span></div>
+              <div class="drop-menu">
+                <select name="valuta2" id="valuta2">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="CHF">CHF</option>
+                  <option value="JPY">JPY</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="cours4">
+          <span class="desc-conv">1 USD = 0.8530 EUR</span>
+        </div>
+        <div class="cours5">
+          <button class="btns1 btn-fav">FAVORITED</button>
+          <button class="btns1 btn-log">LOG CONVERSION</button>
+        </div>
       </div>
-      <div class="cours4">
-        <span class="desc-conv">1 USD = 0.8530 EUR</span>
-      </div>
-      <div class="cours5">
-        <!-- <div class="fav-log-btns"> -->
-        <button class="btns1 btn-fav">FAVORITED</button>
-        <button class="btns1 btn-log">LOG CONVERSION</button>
-        <!-- </div> -->
-      </div>
+      <nav class="nav-bar">
+        <span>history</span>
+        <span>compare</span>
+        <span>favorites</span>
+        <span>log</span>
+      </nav>
     </div>
   </body>
 </html>
