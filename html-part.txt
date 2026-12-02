@@ -1,0 +1,12 @@
+ <main class="conversion">
+      <div>
+        <div class="conv1"></div>
+        <button class="btn-conv"></button>
+        <div class="conv2"></div>
+      </div>
+      <div>
+        <span class="cours"></span>
+        <button class="favorited">favorited</button>
+        <button class="log">log conversion</button>
+      </div>
+    </main>

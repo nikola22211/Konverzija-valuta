@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+}
+.grid {
+  border-radius: 30px;
+  height: 22rem;
+  max-width: 80%;
+  display: grid;
+  grid-template-columns: 5fr 1fr 5fr;
+  grid-template-rows: 3fr 1fr;
+  background-color: red;
+}
+.cours1 {
+  background-color: blueviolet;
+  height: 15rem;
+}
+.cours2 {
+  background-color: brown;
+  height: 15rem;
+}
+.exchange {
+  display: flex;
+  background-color: yellow;
+  justify-content: center;
+  align-items: center;
+}
+.cours4 {
+  grid-column: 1 / 3;
+  background-color: aqua;
+  display: flex;
+  align-items: center;
+  height: 6rem;
+  border-bottom-left-radius: 30px;
+}
+.cours5 {
+  display: flex;
+  background-color: green;
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom-right-radius: 30px;
+}
+.grid-2-2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 4fr;
+}
+.send {
+  grid-column: 1 / -1;
+  background-color: azure;
+  height: 25%;
+  font-size: 1.4rem;
+  padding: 1rem;
+}
+.wrap-cours1 {
+  margin: 2rem;
+}
+.value1 {
+  height: 60%;
+  background-color: beige;
+  font-size: 4.5rem;
+  margin: 3rem 0 2rem 1rem;
+}
+.cours-rest {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.btn-exc {
+  width: 6rem;
+  height: 6rem;
+}
+.drop-menu {
+  margin: 0 3rem 2rem 0;
+}
+.desc-conv {
+  margin-left: 2rem;
+  font-size: 1.4rem;
+}
+.btns1 {
+  margin-right: 0.8rem;
+  height: 3rem;
+  border: 1px solid yellow;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+}
