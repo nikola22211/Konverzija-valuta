@@ -46,6 +46,7 @@ header {
   height: 15rem;
   border-radius: 2rem;
   background-color: #2e2e2e;
+  border: 1px solid #fff;
 }
 .exchange {
   display: flex;
@@ -90,9 +91,8 @@ header {
   margin: 3rem 0 2rem 1rem;
 }
 .cours-rest {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: 4fr 1fr;
 }
 .btn-exc {
   width: 6rem;
@@ -100,9 +100,11 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #2e2e2e;
 }
 .drop-menu {
   margin: 0 3rem 2rem 0;
+  align-self: flex-end;
 }
 .desc-conv {
   margin-left: 2rem;
@@ -116,19 +118,45 @@ header {
   border-radius: 1rem;
   background-color: #cef736;
 }
+.btns1:hover {
+  cursor: pointer;
+}
+.btn-fav {
+  color: #171719;
+  background-color: #cef736;
+}
+.btn-log {
+  color: #fff;
+  border: 1px solid #cef736;
+  background-color: #2e2e2e;
+}
 #valuta1 {
   width: 7.4rem;
   height: 4rem;
   font-size: 1.5rem;
-}
-#valuta2 {
-  width: 7.4rem;
-  height: 4rem;
-  font-size: 1.5rem;
+  background-color: #3d3d3d;
+  border: 1px solid #fff;
+  border-radius: 1rem;
+  color: #fff;
 }
 #arrows {
   width: 2.5rem;
 }
+.star-symbol {
+  font-size: 1.6rem;
+}
 .nav-bar {
   margin-top: 6rem;
+  border-bottom: 1px solid #171719;
+}
+.nav-option {
+  display: inline-block;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin-right: 1.8rem;
+}
+.nav-option.active {
+  position: relative;
+  top: 1px;
+  border-bottom: 4px solid #cef736;
 }

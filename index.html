@@ -31,7 +31,7 @@
           <div class="cours">
             <div class="send">SEND</div>
             <div class="cours-rest">
-              <div class="value1"><span>1500</span></div>
+              <div class="value1"><span contenteditable="true">1500</span></div>
               <div class="drop-menu">
                 <select name="valuta1" id="valuta1">
                   <option value="USD">USD</option>
@@ -45,7 +45,7 @@
         </div>
         <div class="exchange">
           <button class="btn-exc">
-            <img id="arrows" src="icons/transfer.png" />
+            <img id="arrows" src="icons/transfer_white.png" />
           </button>
         </div>
         <div class="wrap-cours1">
@@ -54,7 +54,7 @@
             <div class="cours-rest">
               <div class="value1"><span>1000</span></div>
               <div class="drop-menu">
-                <select name="valuta2" id="valuta2">
+                <select name="valuta2" id="valuta1">
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>
                   <option value="CHF">CHF</option>
@@ -68,15 +68,17 @@
           <span class="desc-conv">1 USD = 0.8530 EUR</span>
         </div>
         <div class="cours5">
-          <button class="btns1 btn-fav">FAVORITED</button>
+          <button class="btns1 btn-fav">
+            <span class="star-symbol">★</span> FAVORITED
+          </button>
           <button class="btns1 btn-log">LOG CONVERSION</button>
         </div>
       </div>
       <nav class="nav-bar">
-        <span>history</span>
-        <span>compare</span>
-        <span>favorites</span>
-        <span>log</span>
+        <span class="nav-option nav1 active">history</span>
+        <span class="nav-option nav2">compare</span>
+        <span class="nav-option nav3">favorites</span>
+        <span class="nav-option nav4">log</span>
       </nav>
     </div>
   </body>
