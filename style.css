@@ -167,6 +167,7 @@ header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
+  column-gap: 1.8rem;
 }
 .hidden {
   display: none;
@@ -214,4 +215,7 @@ header {
 .rate {
   grid-row: 1 / -1;
   grid-column: 3;
+}
+.hidden {
+  display: none;
 }

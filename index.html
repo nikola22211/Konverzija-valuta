@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
+    <script type="module" src="controller.js"></script>
     <title>Document</title>
   </head>
   <body>
@@ -31,13 +32,16 @@
           <div class="cours">
             <div class="send">SEND</div>
             <div class="cours-rest">
-              <div class="value1"><span contenteditable="true">1500</span></div>
+              <div class="value1 val1-1">
+                <span contenteditable="true">1500</span>
+              </div>
               <div class="drop-menu">
                 <select name="valuta1" id="valuta1">
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>
                   <option value="CHF">CHF</option>
                   <option value="JPY">JPY</option>
+                  <option value="JPY">GBP</option>
                 </select>
               </div>
             </div>
@@ -52,13 +56,14 @@
           <div class="cours">
             <div class="send">SEND</div>
             <div class="cours-rest">
-              <div class="value1"><span>1000</span></div>
+              <div class="value1 val1-2"><span>1000</span></div>
               <div class="drop-menu">
                 <select name="valuta2" id="valuta1">
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>
                   <option value="CHF">CHF</option>
                   <option value="JPY">JPY</option>
+                  <option value="JPY">GBP</option>
                 </select>
               </div>
             </div>
@@ -75,21 +80,34 @@
         </div>
       </div>
       <nav class="nav-bar">
-        <button class="nav-option nav1">history</button>
-        <button class="nav-option nav2 active">compare</button>
-        <button class="nav-option nav3">favorites</button>
-        <button class="nav-option nav4">log</button>
+        <button class="nav-history nav-option nav1">history</button>
+        <button class="nav-compare nav-option nav2 active">compare</button>
+        <button class="nav-favorites nav-option nav3">favorites</button>
+        <button class="nav-log nav-option nav4">log</button>
       </nav>
-      <div class="compare grid-many">
-        <div class="grid-small">
+      <div class="nav-el history hidden">
+        <p>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Numquam
+          exercitationem modi harum repellat, ipsum corrupti consectetur
+          assumenda qui! Asperiores illo hic iste numquam qui animi repudiandae
+          repellendus ipsa amet non?
+        </p>
+      </div>
+      <div class="nav-el compare grid-many">
+        <!-- <div class="grid-small">
           <img class="flag" src="./icons/united-kingdom.png" />
           <div class="currency-acr">GBP</div>
           <div class="rate">736.65</div>
           <button class="btn-add-fav">★</button>
           <div class="currency-full">British Pound</div>
-        </div>
+        </div> -->
       </div>
-      <div class="favorites grid-many"></div>
+      <div class="nav-el favorites grid-many hidden">
+        <p>FAVORITEEEEEEEEEEEEEES</p>
+      </div>
+      <div class="nav-el log grid-many hidden">
+        <p>LOGGGGGGGGG</p>
+      </div>
     </div>
   </body>
 </html>
