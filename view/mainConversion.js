@@ -30,8 +30,15 @@ class MainConversion {
           `^0`,
           ``,
         );
+        if (e.keyCode === 48) {
+          e.preventDefault();
+        }
       }
-      if (this._spanValue.textContent.length > 6) {
+      if (
+        this._spanValue.textContent.length > 6 &&
+        e.keyCode >= 48 &&
+        e.keyCode <= 57
+      ) {
         e.preventDefault();
       }
       console.log(this._spanValue.textContent);
