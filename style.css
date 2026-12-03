@@ -154,9 +154,64 @@ header {
   font-size: 1.8rem;
   text-transform: uppercase;
   margin-right: 1.8rem;
+  border: none;
+  cursor: pointer;
+  background-color: #fff;
 }
 .nav-option.active {
   position: relative;
   top: 1px;
   border-bottom: 4px solid #cef736;
+}
+.grid-many {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.hidden {
+  display: none;
+}
+.grid-small {
+  display: grid;
+  grid-template-columns: 1fr 8fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-auto-flow: row;
+  align-items: center;
+  column-gap: 0.5rem;
+  font-size: 1.6rem;
+  border: 1px solid black;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #3d3d3d;
+  color: #fff;
+  border-radius: 2rem;
+}
+
+.flag {
+  grid-row: 1 / -1;
+  width: 3rem;
+}
+.btn-add-fav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background-color: #171719;
+  border: none;
+  border-radius: 1rem;
+  grid-row: 1/ -1;
+  grid-column: 5;
+  width: 3rem;
+  height: 3rem;
+}
+.btn-add-fav:hover {
+  cursor: pointer;
+}
+.currency-full {
+  grid-row: 2;
+  font-size: 1.3rem;
+}
+.rate {
+  grid-row: 1 / -1;
+  grid-column: 3;
 }
