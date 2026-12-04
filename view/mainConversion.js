@@ -5,27 +5,37 @@ class MainConversion {
   _outputVal = document.querySelector(`.output-val`);
   _handlerFun;
 
-  convert(handler) {
+  convert(handler, valArr) {
     this._input1.addEventListener(`input`, (e) => {
       //this.helperFun(e);
+      if (this._input1.value.toString().length > 7) {
+        this._input1.value /= 10;
+        this._input1.value = +Number.parseFloat(this._input1.value).toFixed(0);
+      }
       this._handlerFun = handler;
       const res = handler(this._valuta1, this._valuta2, this._input1);
 
+      const format = valArr.find((el) => el.format === this._valuta2.value);
+
       console.log(res);
-      this._outputVal.textContent = res.toFixed(2);
+      this._outputVal.textContent = new Intl.NumberFormat(format).format(res);
     });
   }
 
-  convertDropDownRegister(handler) {
-    this._valuta1.addEventListener(`change`, (e) => {
-      const res1 = handler(this._valuta1, this._valuta2, this._input1);
-      this._outputVal.textContent = res1.toFixed(2);
+  convertDropDownRegister(handler, valArr) {
+    this._valuta1.addEventListener(`change`, () => {
+      this.helperFun(handler, valArr);
     });
 
-    this._valuta2.addEventListener(`change`, (e) => {
-      const res2 = handler(this._valuta1, this._valuta2, this._input1);
-      this._outputVal.textContent = res2.toFixed(2);
+    this._valuta2.addEventListener(`change`, () => {
+      this.helperFun(handler, valArr);
     });
+  }
+
+  helperFun(handler, valArr) {
+    const res = handler(this._valuta1, this._valuta2, this._input1);
+    const format = valArr.find((el) => el.format === this._valuta2.value);
+    this._outputVal.textContent = new Intl.NumberFormat(format).format(res);
   }
 
   allSameChars(str) {

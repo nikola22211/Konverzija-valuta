@@ -219,6 +219,7 @@ header {
 .hidden {
   display: none;
 }
-#value1-input {
-  height: 5rem;
+.input1 {
+  font-size: 3rem;
+  width: 20rem;
 }

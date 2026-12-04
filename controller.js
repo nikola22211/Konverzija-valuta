@@ -17,14 +17,12 @@ const convertFun = function (val1, val2, amount) {
 const init = async function () {
   showHide.showHide();
 
-  // console.log(model.valArr.map((el) => el.base));
-
   for (const el of model.valArr) {
     await model.getCours(el.base.toLowerCase());
   }
 
-  mainConversion.convert(convertFun);
-  mainConversion.convertDropDownRegister(convertFun);
+  mainConversion.convert(convertFun, model.valArr);
+  mainConversion.convertDropDownRegister(convertFun, model.valArr);
   renderCompare.renderCompare(model.valArr);
 };
 init();
