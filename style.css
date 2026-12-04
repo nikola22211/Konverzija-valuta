@@ -130,7 +130,7 @@ header {
   border: 1px solid #cef736;
   background-color: #2e2e2e;
 }
-#valuta1 {
+.val-css {
   width: 7.4rem;
   height: 4rem;
   font-size: 1.5rem;
