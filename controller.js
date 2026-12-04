@@ -2,6 +2,7 @@ import * as model from "./model.js";
 import mainConversion from "./view/mainConversion.js";
 import renderCompare from "./view/renderCompare.js";
 import showHide from "./view/showHide.js";
+import renderFav from "./view/renderFav.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
@@ -14,6 +15,11 @@ const convertFun = function (val1, val2, amount) {
   return convertedAmount;
 };
 
+const putFavoriteInModel = function (favObject) {
+  model.favTransactions.push(favObject);
+  renderFav.renderFav(model.favTransactions);
+};
+
 const init = async function () {
   showHide.showHide();
 
@@ -23,6 +29,8 @@ const init = async function () {
 
   mainConversion.convert(convertFun, model.valArr);
   mainConversion.convertDropDownRegister(convertFun, model.valArr);
+  mainConversion.switchCurrencies();
   renderCompare.renderCompare(model.valArr);
+  renderCompare.favButtonPressed(putFavoriteInModel);
 };
 init();

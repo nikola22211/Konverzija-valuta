@@ -26,7 +26,7 @@ const val5 = {
 
 export const valArr = [val1, val2, val3, val4, val5];
 
-export const favoriteCours = [];
+export const favTransactions = [];
 
 export const getCours = async function (val) {
   const res = await fetch(`https://api.frankfurter.dev/v2/rates?quotes=${val}`);
@@ -35,7 +35,6 @@ export const getCours = async function (val) {
   }
 
   const response = await res.json();
-  console.log(response);
   const valFind = valArr.find((el) => el.base.toLowerCase() === val);
 
   valFind.quote = response[0].quote;

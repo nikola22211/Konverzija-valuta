@@ -10,7 +10,7 @@ class MainConversion {
       //this.helperFun(e);
       if (this._input1.value.toString().length > 7) {
         this._input1.value /= 10;
-        this._input1.value = +Number.parseFloat(this._input1.value).toFixed(0);
+        this._input1.value = Math.floor(+Number.parseFloat(this._input1.value));
       }
       this._handlerFun = handler;
       const res = handler(this._valuta1, this._valuta2, this._input1);
@@ -29,6 +29,18 @@ class MainConversion {
 
     this._valuta2.addEventListener(`change`, () => {
       this.helperFun(handler, valArr);
+    });
+  }
+
+  switchCurrencies() {
+    const btn = document.querySelector(`.btn-exc`);
+    btn.addEventListener(`click`, (e) => {
+      const pom = this._valuta1.value;
+      this._valuta1.value = this._valuta2.value;
+      this._valuta2.value = pom;
+
+      this._input1.value = 0;
+      this._outputVal.textContent = `0`;
     });
   }
 
