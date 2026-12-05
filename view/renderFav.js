@@ -7,16 +7,23 @@ class RenderFav {
         return `<div class="grid-favorite">
           <img class="flag-new" src="./icons/img${el.cours1}.png" />
           <div class="currency-acr1">${el.cours1}</div>
-          <div class="rate1">1000</div>
+          <div class="rate1">${el.amount}</div>
           <img class="flag-new" src="./icons/img${el.cours2}.png" />
           <div class="currency-acr2">${el.cours2}</div>
-          <div class="rate2">${el.tranferedAmount}</div>
+          <div class="rate2">${this.numberFormat(el)}</div>
           <button class="btn-rmv">?</button>
         </div>`;
       })
       .join(``);
 
+    this._container.innerHTML = ``;
     this._container.insertAdjacentHTML(`beforeend`, html);
+  }
+
+  numberFormat(element) {
+    return new Intl.NumberFormat(element.format).format(
+      element.tranferedAmount,
+    );
   }
 }
 

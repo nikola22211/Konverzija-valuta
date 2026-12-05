@@ -1,6 +1,8 @@
 class RenderCompare {
   _compareTab = document.querySelector(`.nav-compare`);
   _compareInfo = document.querySelector(`.compare`);
+  _valuta1 = document.querySelector(`.valc1`);
+  _input1 = document.querySelector(`.input1`);
 
   renderCompare(input1, value1, data) {
     const html = data
@@ -21,7 +23,7 @@ class RenderCompare {
     this._compareInfo.insertAdjacentHTML(`beforeend`, html);
   }
 
-  favButtonPressed(handler) {
+  favButtonPressed(handler, data) {
     this._compareInfo.addEventListener(`click`, (e) => {
       const btnFav = e.target.closest(`.btn-add-fav`);
       if (!btnFav) {
@@ -34,12 +36,22 @@ class RenderCompare {
 
       console.log(+divCours.dataset.rate);
 
+      const rateBetween2 = data.find((el) => el.base === this._valuta1.value);
+      const finalRate = rateBetween2.rate * divCours.dataset.rate;
+
+      const finalFormat1 = data.find((el) => {
+        if (el.base === divCours.dataset.cours) {
+          return el.format;
+        }
+      });
+
       const newFavObject = {
-        cours1: "EUR",
+        cours1: rateBetween2.base,
         cours2: divCours.dataset.cours,
-        rate: +divCours.dataset.rate,
-        amount: 1000,
-        tranferedAmount: divCours.dataset.rate * 1000,
+        rate: finalRate,
+        amount: this._input1.value,
+        tranferedAmount: this._input1.value * finalRate,
+        finalFormat: finalFormat1,
       };
 
       handler(newFavObject);

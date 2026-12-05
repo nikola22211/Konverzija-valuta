@@ -36,6 +36,6 @@ const init = async function () {
   mainConversion.switchCurrencies();
   // renderCompare.renderCompare(model.valArr);
   mainConversion.addingToCompare(compareAll);
-  renderCompare.favButtonPressed(putFavoriteInModel);
+  renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
 };
 init();

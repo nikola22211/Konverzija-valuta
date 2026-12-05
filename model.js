@@ -39,4 +39,6 @@ export const getCours = async function (val) {
 
   valFind.quote = response[0].quote;
   valFind.rate = response[0].rate;
+
+  console.log(valFind);
 };
