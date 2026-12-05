@@ -37,7 +37,7 @@ class RenderCompare {
       console.log(+divCours.dataset.rate);
 
       const rateBetween2 = data.find((el) => el.base === this._valuta1.value);
-      const finalRate = rateBetween2.rate * divCours.dataset.rate;
+      const finalRate = rateBetween2.rate;
 
       const finalFormat1 = data.find((el) => {
         if (el.base === divCours.dataset.cours) {
@@ -48,9 +48,10 @@ class RenderCompare {
       const newFavObject = {
         cours1: rateBetween2.base,
         cours2: divCours.dataset.cours,
-        rate: finalRate,
+        // rate: finalRate,
         amount: this._input1.value,
-        tranferedAmount: this._input1.value * finalRate,
+        tranferedAmount:
+          (this._input1.value / finalRate) * +divCours.dataset.rate,
         finalFormat: finalFormat1,
       };
 

@@ -10,3 +10,44 @@
         <button class="log">log conversion</button>
       </div>
     </main>
+
+    
+helperFun(e) {
+  if (
+    (e.keyCode < 48 || e.keyCode > 57) &&
+    e.keyCode !== 8 &&
+    e.keyCode !== 37 &&
+    e.keyCode !== 39
+  ) {
+    e.preventDefault();
+  }
+  if (this._spanValue.textContent === ``) {
+    this._spanValue.textContent = `0`;
+  }
+  if (this._spanValue.textContent.length === 1 && e.keyCode === 8) {
+    this._spanValue.textContent = `0`;
+  }
+  if (
+    this._spanValue.textContent === `0` &&
+    e.keyCode >= 48 &&
+    e.keyCode <= 57
+  ) {
+  }
+  if (this.allSameChars(this._spanValue.textContent)) {
+    this._spanValue.textContent = `0`;
+    if (e.keyCode === 48) {
+      e.preventDefault();
+    }
+  }
+  if (this._spanValue.textContent.startsWith(`0`)) {
+    this._spanValue.textContent = 1;
+  }
+
+  if (
+    this._spanValue.textContent.length > 6 &&
+    e.keyCode >= 48 &&
+    e.keyCode <= 57
+  ) {
+    e.preventDefault();
+  }
+}
