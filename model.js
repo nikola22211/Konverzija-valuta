@@ -26,6 +26,8 @@ const val5 = {
 
 export const valArr = [val1, val2, val3, val4, val5];
 
+export const loadCurrentChange = async function () {};
+
 export const favTransactions = [];
 
 export const getCours = async function (val) {

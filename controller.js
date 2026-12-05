@@ -5,12 +5,11 @@ import showHide from "./view/showHide.js";
 import renderFav from "./view/renderFav.js";
 import mainConvButtons from "./view/mainConvButtons.js";
 import logger from "./view/logger.js";
+import liveMarkets from "./view/liveMarkets.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
   const obj2 = model.valArr.find((el) => el.base === val2.value);
-
-  console.log(obj1, obj2);
 
   const convertedAmount = (+amount.value / obj1.rate) * obj2.rate;
   console.log(+amount.value);
@@ -30,6 +29,10 @@ const putInLog = function (str) {
   logger.renderLog(str);
 };
 
+const fetchChange = function (valuta1, valuta2) {
+  model.loadCurrentChange();
+};
+
 const init = async function () {
   showHide.showHide();
 
@@ -41,6 +44,8 @@ const init = async function () {
   mainConversion.convertDropDownRegister(convertFun, model.valArr);
   mainConversion.switchCurrencies();
   // renderCompare.renderCompare(model.valArr);
+  liveMarkets.currentChange(fetchChange);
+  //
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
