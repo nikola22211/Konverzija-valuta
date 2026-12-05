@@ -254,3 +254,7 @@ header {
 .hidden {
   display: none;
 }
+.logger-line {
+  font-size: 1.8rem;
+  color: #cef736;
+}

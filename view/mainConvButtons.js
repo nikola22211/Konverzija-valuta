@@ -4,6 +4,7 @@ class MainConvButtons {
   _input1 = document.querySelector(`.input1`);
   _outputVal = document.querySelector(`.output-val`);
   _btnFav = document.querySelector(`.btn-fav`);
+  _btnLog = document.querySelector(`.btn-log`);
 
   putInFavorites(handler, data) {
     this._btnFav.addEventListener(`click`, () => {
@@ -28,6 +29,16 @@ class MainConvButtons {
       };
 
       handler(newFavObject);
+    });
+  }
+
+  logConversion(handler) {
+    this._btnLog.addEventListener(`click`, () => {
+      if (this._input1.value === `NaN` || this._outputVal.textContent === ``) {
+        return;
+      }
+      const loggerStr = `Converted ${this._input1.value} ${this._valuta1.value} to ${this._outputVal.textContent} ${this._valuta2.value}`;
+      handler(loggerStr);
     });
   }
 }

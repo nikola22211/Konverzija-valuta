@@ -4,6 +4,7 @@ import renderCompare from "./view/renderCompare.js";
 import showHide from "./view/showHide.js";
 import renderFav from "./view/renderFav.js";
 import mainConvButtons from "./view/mainConvButtons.js";
+import logger from "./view/logger.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
@@ -25,6 +26,10 @@ const compareAll = function (input1, val1) {
   renderCompare.renderCompare(input1, val1, model.valArr);
 };
 
+const putInLog = function (str) {
+  logger.renderLog(str);
+};
+
 const init = async function () {
   showHide.showHide();
 
@@ -40,5 +45,6 @@ const init = async function () {
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
   renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
+  mainConvButtons.logConversion(putInLog);
 };
 init();
