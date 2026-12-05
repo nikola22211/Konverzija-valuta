@@ -20,6 +20,10 @@ const putFavoriteInModel = function (favObject) {
   renderFav.renderFav(model.favTransactions);
 };
 
+const compareAll = function (input1, val1) {
+  renderCompare.renderCompare(input1, val1, model.valArr);
+};
+
 const init = async function () {
   showHide.showHide();
 
@@ -30,7 +34,8 @@ const init = async function () {
   mainConversion.convert(convertFun, model.valArr);
   mainConversion.convertDropDownRegister(convertFun, model.valArr);
   mainConversion.switchCurrencies();
-  renderCompare.renderCompare(model.valArr);
+  // renderCompare.renderCompare(model.valArr);
+  mainConversion.addingToCompare(compareAll);
   renderCompare.favButtonPressed(putFavoriteInModel);
 };
 init();

@@ -32,6 +32,12 @@ class MainConversion {
     });
   }
 
+  addingToCompare(handler) {
+    this._input1.addEventListener(`blur`, () => {
+      handler(this._input1, this._valuta1);
+    });
+  }
+
   switchCurrencies() {
     const btn = document.querySelector(`.btn-exc`);
     btn.addEventListener(`click`, (e) => {
