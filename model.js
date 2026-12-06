@@ -42,8 +42,6 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   const rateTwoDays1 = await res1.json();
   const rateTwoDays2 = await res2.json();
 
-  console.log(rateTwoDays1, rateTwoDays2);
-
   const oldRate_ = rateTwoDays1[0].rate - rateTwoDays2[0].rate;
   const newRate_ = rateTwoDays1[1].rate - rateTwoDays2[1].rate;
 
@@ -58,8 +56,6 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
     changePercent: (change / oldRate_) * 100,
   };
 
-  console.log(changeObj);
-
   if (
     valChange.find((el) => {
       return el.base1 === changeObj.base1 && el.base2 === changeObj.base2;
@@ -67,7 +63,6 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   ) {
     return;
   }
-
   valChange.push(changeObj);
 };
 

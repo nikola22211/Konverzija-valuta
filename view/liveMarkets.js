@@ -7,38 +7,53 @@ class LiveMarkets {
     await handler(this._valuta1);
   }
 
-  renderHeaderChanges(data) {
-    const arr1 = data.toSorted((el1, el2) => {
-      return el1.change - el2.change;
+  changeVal(handler, data) {
+    this._valuta1.addEventListener(`change`, async () => {
+      data.length = 0;
+      await handler(this._valuta1);
+      this.renderHeaderChanges(data);
     });
 
-    const arr2 = data.toSorted(function (el1, el2) {
-      return el2.change - el1.change;
+    this._valuta2.addEventListener(`change`, () => {
+      this.renderHeaderChanges(data);
     });
+  }
 
-    const arr3 = arr1.concat(arr2);
-    console.log(arr3);
+  async renderHeaderChanges(data) {
+    //(handler,data)
+    let htmlStart = `<span class="live-market">live markets</span>`;
 
-    const startingObj = arr3.find((el) => {
+    const startingObj = data.find((el) => {
       return (
         el.base1 === this._valuta1.value && el.base2 === this._valuta2.value
       );
     });
 
     console.log(startingObj);
+    if (!(startingObj.base1 === startingObj.base2)) {
+      htmlStart += `
+      <span class="percent">${startingObj.changePercent.toFixed(2)}%</span>`;
+    }
 
-    const htmlStart = `<span class="live-market">live markets</span>
-    <span class="percent">${startingObj.changePercent}</span>`;
+    const mixedData = data.map((el, i) => {
+      let pom;
+      if (i % 2 === 0) {
+        pom = el.base1;
+        el.base1 = el.base2;
+        el.base2 = pom;
+      }
+    });
 
-    // arr3
-    //   .map((el) => {
-    //     return `<span class="live-market">live markets</span>
-    // <span class="percent">-0.14%</span>
-    // <span class="conv-varies">${el.base1}/${el.base2} ${el.newRate} +0.04%</span>`;
-    //   })
-    //   .join(``);
+    const html = data
+      .filter((el) => el.base1 !== el.base2)
+      .map((el) => {
+        return `<span class="conv-varies">${el.base1}/${el.base2} ${el.changePercent.toFixed(2)}</span>`;
+      })
+      .join(``);
 
+    this._container.innerHTML = ``;
     this._container.insertAdjacentHTML(`beforeend`, htmlStart);
+    this._container.insertAdjacentHTML(`beforeend`, html);
   }
 }
 

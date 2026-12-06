@@ -48,6 +48,7 @@ const init = async function () {
   // PROPAGIRANJE ASYNC , AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);
+  liveMarkets.changeVal(fetchChange, model.valChange);
   //
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
