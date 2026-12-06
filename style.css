@@ -14,7 +14,7 @@ header {
 }
 .live-markets {
   font-size: 1.6rem;
-  margin-left: 1rem;
+  background-color: #2e2e2e;
 }
 .live-market {
   text-transform: uppercase;
@@ -259,5 +259,5 @@ header {
   color: #cef736;
 }
 .conv-varies {
-  margin-left: 2rem;
+  margin-left: 15rem;
 }

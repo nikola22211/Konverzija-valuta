@@ -30,7 +30,7 @@ export const valChange = [];
 
 export const loadCurrentChange = async function (valuta1, valuta2) {
   const res1 = await fetch(
-    `https://api.frankfurter.dev/v2/rates?from=2026-12-05&quotes=${valuta1.value}`,
+    `https://api.frankfurter.dev/v2/rates?from=2026-12-05&base=${valuta1.value}&quotes=${valuta2}`,
   );
   const res2 = await fetch(
     `https://api.frankfurter.dev/v2/rates?from=2026-12-05&quotes=${valuta2}`,
@@ -41,6 +41,8 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
 
   const rateTwoDays1 = await res1.json();
   const rateTwoDays2 = await res2.json();
+
+  console.log(rateTwoDays1);
 
   const oldRate_ = rateTwoDays1[0].rate - rateTwoDays2[0].rate;
   const newRate_ = rateTwoDays1[1].rate - rateTwoDays2[1].rate;
