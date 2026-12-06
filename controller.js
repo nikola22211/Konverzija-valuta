@@ -29,8 +29,10 @@ const putInLog = function (str) {
   logger.renderLog(str);
 };
 
-const fetchChange = function (valuta1, valuta2) {
-  model.loadCurrentChange(valuta1, valuta2);
+const fetchChange = async function (valuta1) {
+  for (const val1 of model.valArr) {
+    await model.loadCurrentChange(valuta1, val1.base);
+  }
 };
 
 const init = async function () {
@@ -41,10 +43,11 @@ const init = async function () {
   }
 
   mainConversion.convert(convertFun, model.valArr);
-  mainConversion.convertDropDownRegister(convertFun, model.valArr);
+  mainConversion.convertDropDownRegister(convertFun, fetchChange, model.valArr);
   mainConversion.switchCurrencies();
-  // renderCompare.renderCompare(model.valArr);
-  liveMarkets.currentChange(fetchChange);
+  // PROPAGIRANJE ASYNC , AWAIT
+  await liveMarkets.currentChange(fetchChange);
+  liveMarkets.renderHeaderChanges(model.valChange);
   //
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);

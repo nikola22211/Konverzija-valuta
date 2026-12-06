@@ -1,3 +1,5 @@
+import liveMarkets from "./liveMarkets.js";
+
 class MainConversion {
   _valuta1 = document.querySelector(`.valc1`);
   _valuta2 = document.querySelector(`.valc2`);
@@ -21,13 +23,15 @@ class MainConversion {
     });
   }
 
-  convertDropDownRegister(handler, valArr) {
+  convertDropDownRegister(handler, handler2, valArr) {
     this._valuta1.addEventListener(`change`, () => {
       this.helperFun(handler, valArr);
+      liveMarkets.currentChange(handler2);
     });
 
     this._valuta2.addEventListener(`change`, () => {
       this.helperFun(handler, valArr);
+      liveMarkets.currentChange(handler2);
     });
   }
 
