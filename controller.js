@@ -30,7 +30,7 @@ const putInLog = function (str) {
 };
 
 const fetchChange = function (valuta1, valuta2) {
-  model.loadCurrentChange();
+  model.loadCurrentChange(valuta1, valuta2);
 };
 
 const init = async function () {
