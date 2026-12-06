@@ -15,6 +15,7 @@ header {
 .live-markets {
   font-size: 1.6rem;
   background-color: #2e2e2e;
+  color: #fff;
 }
 .live-market {
   text-transform: uppercase;

@@ -32,35 +32,28 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   const res1 = await fetch(
     `https://api.frankfurter.dev/v2/rates?from=2026-12-05&base=${valuta1.value}&quotes=${valuta2}`,
   );
-  const res2 = await fetch(
-    `https://api.frankfurter.dev/v2/rates?from=2026-12-05&quotes=${valuta2}`,
-  );
-  if (!res1.ok || !res2.ok) {
-    throw new Error(`Greska ${res1.status}, ${res2.status}`);
+
+  if (!res1.ok) {
+    throw new Error(`Greska ${res1.status}`);
   }
 
-  const rateTwoDays1 = await res1.json();
-  const rateTwoDays2 = await res2.json();
+  const rateTwoDays = await res1.json();
 
-  console.log(rateTwoDays1);
+  console.log(rateTwoDays);
 
-  const oldRate_ = rateTwoDays1[0].rate - rateTwoDays2[0].rate;
-  const newRate_ = rateTwoDays1[1].rate - rateTwoDays2[1].rate;
-
-  const change = newRate_ - oldRate_;
+  const change1 = rateTwoDays[1].rate - rateTwoDays[0].rate;
 
   const changeObj = {
-    base1: rateTwoDays1[0].quote,
-    base2: rateTwoDays2[1].quote,
-    change: change,
-    newRate: newRate_,
-    oldRate: oldRate_,
-    changePercent: (change / oldRate_) * 100,
+    base: rateTwoDays[0].base,
+    quote: rateTwoDays[0].quote,
+    change: change1,
+    newRate: rateTwoDays[1].rate,
+    changePercent: (change1 / rateTwoDays[0].rate) * 100,
   };
 
   if (
     valChange.find((el) => {
-      return el.base1 === changeObj.base1 && el.base2 === changeObj.base2;
+      return el.base === changeObj.base && el.quote === changeObj.quote;
     })
   ) {
     return;

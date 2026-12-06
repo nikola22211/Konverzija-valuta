@@ -32,6 +32,7 @@ const putInLog = function (str) {
 const fetchChange = async function (valuta1) {
   for (const val1 of model.valArr) {
     await model.loadCurrentChange(valuta1, val1.base);
+    console.log(`+++++`);
   }
 };
 

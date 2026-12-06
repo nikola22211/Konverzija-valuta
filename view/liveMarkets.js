@@ -25,29 +25,20 @@ class LiveMarkets {
 
     const startingObj = data.find((el) => {
       return (
-        el.base1 === this._valuta1.value && el.base2 === this._valuta2.value
+        el.base === this._valuta1.value && el.quote === this._valuta2.value
       );
     });
 
     console.log(startingObj);
-    if (!(startingObj.base1 === startingObj.base2)) {
+    if (!(startingObj.base === startingObj.quote)) {
       htmlStart += `
       <span class="percent">${startingObj.changePercent.toFixed(2)}%</span>`;
     }
 
-    const mixedData = data.map((el, i) => {
-      let pom;
-      if (i % 2 === 0) {
-        pom = el.base1;
-        el.base1 = el.base2;
-        el.base2 = pom;
-      }
-    });
-
     const html = data
-      .filter((el) => el.base1 !== el.base2)
+      .filter((el) => el.base !== el.quote)
       .map((el) => {
-        return `<span class="conv-varies">${el.base1}/${el.base2} ${el.changePercent.toFixed(2)}</span>`;
+        return `<span class="conv-varies">${el.base}/${el.quote} ${el.changePercent.toFixed(3)}</span>`;
       })
       .join(``);
 
