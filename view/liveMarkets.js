@@ -32,13 +32,17 @@ class LiveMarkets {
     console.log(startingObj);
     if (!(startingObj.base === startingObj.quote)) {
       htmlStart += `
-      <span class="percent">${startingObj.changePercent.toFixed(2)}%</span>`;
+      <span class="${startingObj.changePercent <= 0 ? "conv-red" : "conv-green"}">${startingObj.changePercent.toFixed(2)}%</span>`;
     }
 
     const html = data
       .filter((el) => el.base !== el.quote)
       .map((el) => {
-        return `<span class="conv-varies">${el.base}/${el.quote} ${el.changePercent.toFixed(3)}</span>`;
+        return `<span class="conv-varies">${el.base}/${el.quote} ${el.rate.toFixed(4)} 
+        <span class="${el.changePercent <= 0 ? "conv-red" : "conv-green"}">
+        <span>${el.changePercent >= 0 ? "▲+" : "▼"}
+        </span>
+        ${el.changePercent.toFixed(3)}</span></span>`;
       })
       .join(``);
 

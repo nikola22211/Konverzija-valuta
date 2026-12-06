@@ -46,6 +46,7 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   const changeObj = {
     base: rateTwoDays[0].base,
     quote: rateTwoDays[0].quote,
+    rate: rateTwoDays[1].rate,
     change: change1,
     newRate: rateTwoDays[1].rate,
     changePercent: (change1 / rateTwoDays[0].rate) * 100,

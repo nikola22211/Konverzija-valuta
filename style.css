@@ -13,13 +13,16 @@ header {
   justify-content: space-between;
 }
 .live-markets {
-  font-size: 1.6rem;
-  background-color: #2e2e2e;
+  font-family: sans-serif;
+  font-size: 1.4rem;
+  background-color: #000;
   color: #fff;
 }
 .live-market {
   text-transform: uppercase;
   background-color: yellow;
+  color: #000;
+  padding: 0 3rem;
 }
 .container {
   width: 110rem;
@@ -260,5 +263,18 @@ header {
   color: #cef736;
 }
 .conv-varies {
-  margin-left: 15rem;
+  display: inline-block;
+  margin-left: 6rem;
+  padding-right: 6rem;
+  border-right: 1px solid #cef736;
+  color: #dcdcdc;
+}
+.conv-red {
+  color: red;
+}
+.conv-green {
+  color: green;
+}
+.conv-rate {
+  color: #fff;
 }
