@@ -256,9 +256,6 @@ header {
   cursor: pointer;
   border-radius: 1rem;
 }
-.hidden {
-  display: none;
-}
 .logger-line {
   font-size: 1.8rem;
   color: #cef736;
@@ -333,4 +330,7 @@ header {
 }
 .conv-green {
   color: rgb(37, 255, 37);
+}
+.hidden {
+  display: none;
 }

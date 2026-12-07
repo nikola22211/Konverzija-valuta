@@ -43,15 +43,19 @@ const init = async function () {
   for (const el of model.valArr) {
     await model.getCours(el.base.toLowerCase());
   }
-
-  mainConversion.convert(convertFun, model.valArr);
-  mainConversion.convertDropDownRegister(convertFun, fetchChange, model.valArr);
-  mainConversion.switchCurrencies();
   // PROPAGIRANJE ASYNC , AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);
   liveMarkets.changeVal(fetchChange, model.valChange);
   //
+  mainConversion.convert(convertFun, model.valArr);
+  mainConversion.convertDropDownRegister(
+    convertFun,
+    fetchChange,
+    model.valChange,
+    model.valArr,
+  );
+  mainConversion.switchCurrencies();
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);

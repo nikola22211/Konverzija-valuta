@@ -1,3 +1,5 @@
+import historyInfo from "./historyInfo.js";
+
 class LiveMarkets {
   _container = document.querySelector(`.live-markets`);
   _valuta1 = document.querySelector(`.valc1`);
@@ -12,10 +14,12 @@ class LiveMarkets {
       data.length = 0;
       await handler(this._valuta1);
       this.renderHeaderChanges(data);
+      historyInfo.renderInfo(data);
     });
 
     this._valuta2.addEventListener(`change`, () => {
       this.renderHeaderChanges(data);
+      historyInfo.renderInfo(data);
     });
   }
 

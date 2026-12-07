@@ -1,3 +1,4 @@
+import historyInfo from "./historyInfo.js";
 import liveMarkets from "./liveMarkets.js";
 
 class MainConversion {
@@ -23,7 +24,7 @@ class MainConversion {
     });
   }
 
-  convertDropDownRegister(handler, handler2, valArr) {
+  convertDropDownRegister(handler, handler2, valChange, valArr) {
     this._valuta1.addEventListener(`change`, () => {
       this.helperFun(handler, valArr);
       liveMarkets.currentChange(handler2);

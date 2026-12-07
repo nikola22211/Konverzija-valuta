@@ -1,3 +1,5 @@
+import { helpDate } from "./helperFuns.js";
+
 const val1 = {
   base: "EUR",
   fullName: "European Euro",
@@ -30,7 +32,7 @@ export const valChange = [];
 
 export const loadCurrentChange = async function (valuta1, valuta2) {
   const res1 = await fetch(
-    `https://api.frankfurter.dev/v2/rates?from=2026-12-06&base=${valuta1.value}&quotes=${valuta2}`,
+    `https://api.frankfurter.dev/v2/rates?from=${helpDate()}&base=${valuta1.value}&quotes=${valuta2}`,
   );
 
   if (!res1.ok) {
