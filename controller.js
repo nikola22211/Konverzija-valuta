@@ -6,6 +6,7 @@ import renderFav from "./view/renderFav.js";
 import mainConvButtons from "./view/mainConvButtons.js";
 import logger from "./view/logger.js";
 import liveMarkets from "./view/liveMarkets.js";
+import historyInfo from "./view/historyInfo.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
@@ -55,6 +56,7 @@ const init = async function () {
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
   renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
+  historyInfo.renderInfo(model.valChange);
   mainConvButtons.logConversion(putInLog);
 };
 init();

@@ -24,6 +24,7 @@
         <span class="conv-varies">GBP/USD 1.3575 <span>-</span>0.22%</span>
         <span class="conv-varies">USD/CHF 0.9898 <span>+</span>0.13%</span>
       </div> -->
+      </div>
     </nav>
     <div class="container">
       <div class="pseudo-header">check the rate</div>
@@ -82,18 +83,31 @@
         </div>
       </div>
       <nav class="nav-bar">
-        <button class="nav-history nav-option nav1">history</button>
+        <button class="nav-history nav-option nav1 active">history</button>
         <button class="nav-compare nav-option nav2">compare</button>
-        <button class="nav-favorites nav-option nav3 active">favorites</button>
+        <button class="nav-favorites nav-option nav3">favorites</button>
         <button class="nav-log nav-option nav4">log</button>
       </nav>
-      <div class="nav-el history hidden">
-        <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Numquam
-          exercitationem modi harum repellat, ipsum corrupti consectetur
-          assumenda qui! Asperiores illo hic iste numquam qui animi repudiandae
-          repellendus ipsa amet non?
-        </p>
+      <div class="nav-el history">
+        <div class="history-cours-info">
+          <div class="history-div open-div">
+            <div class="his-div">OPEN</div>
+          </div>
+          <div class="history-div last-div">
+            <div class="his-div">LAST</div>
+          </div>
+          <div class="history-div change-div">
+            <div class="his-div">CHANGE</div>
+          </div>
+          <div class="history-div change-percent-div">
+            <div class="his-div">% CHANGE</div>
+          </div>
+        </div>
+        <div class="btns-date">
+          <a class="btn-date one-month">1M</a>
+          <a class="btn-date three-months">3M</a>
+          <a class="btn-date one-year">1Y</a>
+        </div>
       </div>
       <div class="nav-el compare grid-many hidden">
         <!-- <div class="grid-small">
@@ -104,7 +118,7 @@
           <div class="currency-full">British Pound</div>
         </div> -->
       </div>
-      <div class="nav-el favorites grid-many-2">
+      <div class="nav-el favorites grid-many-2 hidden">
         <!-- <div class="grid-favorite">
           <img class="flag-new" src="./icons/imgEUR.png" />
           <div class="currency-acr1">EUR</div>
