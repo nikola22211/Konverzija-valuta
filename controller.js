@@ -7,6 +7,8 @@ import mainConvButtons from "./view/mainConvButtons.js";
 import logger from "./view/logger.js";
 import liveMarkets from "./view/liveMarkets.js";
 import historyInfo from "./view/historyInfo.js";
+import historyCours from "./view/historyCours.js";
+import { helpDate } from "./helperFuns.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
@@ -33,16 +35,25 @@ const putInLog = function (str) {
 const fetchChange = async function (valuta1) {
   for (const val1 of model.valArr) {
     await model.loadCurrentChange(valuta1, val1.base);
-    console.log(`+++++`);
   }
+};
+
+const getOldCoursesControl = async function (valuta1, valuta2, date) {
+  await model.getHistoryCourses(valuta1, valuta2, date);
+  console.log(model.historyVal);
 };
 
 const init = async function () {
   showHide.showHide();
 
+  const date = helpDate(true);
+
   for (const el of model.valArr) {
     await model.getCours(el.base.toLowerCase());
   }
+
+  historyCours.getOldCourses(getOldCoursesControl);
+
   // PROPAGIRANJE ASYNC , AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);

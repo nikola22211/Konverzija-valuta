@@ -1,4 +1,4 @@
-import { helpDate } from "./helperFuns.js";
+import { helpDate, helpDate2 } from "./helperFuns.js";
 
 const val1 = {
   base: "EUR",
@@ -30,9 +30,11 @@ export const valArr = [val1, val2, val3, val4, val5];
 
 export const valChange = [];
 
+export let historyVal;
+
 export const loadCurrentChange = async function (valuta1, valuta2) {
   const res1 = await fetch(
-    `https://api.frankfurter.dev/v2/rates?from=${helpDate()}&base=${valuta1.value}&quotes=${valuta2}`,
+    `https://api.frankfurter.dev/v2/rates?from=${helpDate2()}&base=${valuta1.value}&quotes=${valuta2}`,
   );
 
   if (!res1.ok) {
@@ -40,8 +42,6 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   }
 
   const rateTwoDays = await res1.json();
-
-  console.log(rateTwoDays);
 
   const change1 = rateTwoDays[1].rate - rateTwoDays[0].rate;
 
@@ -77,4 +77,18 @@ export const getCours = async function (val) {
 
   valFind.quote = response[0].quote;
   valFind.rate = response[0].rate;
+};
+
+export const getHistoryCourses = async function (valuta1, valuta2, date) {
+  const res = await fetch(
+    `https://api.frankfurter.dev/v2/rates?from=${date}&base=${valuta1.value}&quotes=${valuta2.value}`,
+  );
+
+  if (!res.ok) {
+    throw new Error(`Greska ${res.status}`);
+  }
+
+  const response = await res.json();
+
+  historyVal = response;
 };
