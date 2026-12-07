@@ -4,7 +4,10 @@ export const helpDate = function (oneMonth, threeMonths, oneYear) {
   let mm, yyyy;
   yyyy = today.getFullYear();
   if (oneMonth) {
+    // console.log(`******`);
     mm = String(today.getMonth()).padStart(2, "0");
+  } else if (threeMonths) {
+    mm = String(today.getMonth() - 2).padStart(2, "0");
   } else {
     mm = String(today.getMonth() + 1).padStart(2, "0");
   }

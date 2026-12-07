@@ -15,6 +15,10 @@ class HistoryCours {
       let date;
       if (btn1.classList.contains(`one-month`)) {
         date = helpDate(true, false, false);
+      } else if (btn1.classList.contains(`three-months`)) {
+        date = helpDate(false, true, false);
+      } else if (btn1.classList.contains(`one-year`)) {
+        date = helpDate(false, false, true);
       }
       console.log(date);
       handler(this._valuta1, this._valuta2, date);
