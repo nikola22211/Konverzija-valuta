@@ -51,7 +51,7 @@ class MainConversion {
     });
   }
 
-  switchCurrencies(handler) {
+  switchCurrencies(handler, handler2) {
     const btn = document.querySelector(`.btn-exc`);
     btn.addEventListener(`click`, (e) => {
       const pom = this._valuta1.value;
@@ -70,6 +70,7 @@ class MainConversion {
       btnOneMonth.classList.add(`active`);
       /////////////////////
 
+      handler2(this._valuta1);
       handler(this._valuta1, this._valuta2, this._date);
     });
   }

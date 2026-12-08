@@ -36,6 +36,7 @@ const fetchChange = async function (valuta1) {
   for (const val1 of model.valArr) {
     await model.loadCurrentChange(valuta1, val1.base);
   }
+  historyInfo.renderInfo(model.valChange);
 };
 
 const getOldCoursesControl = async function (valuta1, valuta2, date) {
@@ -50,15 +51,9 @@ const init = async function () {
     await model.getCours(el.base.toLowerCase());
   }
 
-  ////////////////
-  const danas = Temporal.Now.plainDateISO();
-  const juce = danas.subtract({ days: 30 });
-  console.log(juce);
-
-  ///////////
   historyCours.getOldCourses(getOldCoursesControl);
 
-  // PROPAGIRANJE ASYNC , AWAIT
+  // PROPAGIRANJE ASYNC, AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);
   liveMarkets.changeVal(fetchChange, getOldCoursesControl, model.valChange);
@@ -70,7 +65,7 @@ const init = async function () {
     model.valChange,
     model.valArr,
   );
-  mainConversion.switchCurrencies(getOldCoursesControl);
+  mainConversion.switchCurrencies(getOldCoursesControl, fetchChange);
 
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);

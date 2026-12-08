@@ -75,8 +75,6 @@ export const pushInFavTransactions = function (newObject) {
     );
   });
 
-  console.log(elemFound);
-
   if (!elemFound) {
     favTransactions.push(newObject);
   }
