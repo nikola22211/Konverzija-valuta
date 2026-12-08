@@ -28,6 +28,12 @@ const val5 = {
 
 export const valArr = [val1, val2, val3, val4, val5];
 
+export const deleteFromFavModel = function (newFavData) {
+  favTransactions.filter((el) => {
+    return el !== newFavData;
+  });
+};
+
 export const valChange = [];
 
 export let historyVal;
@@ -64,7 +70,7 @@ export const loadCurrentChange = async function (valuta1, valuta2) {
   valChange.push(changeObj);
 };
 
-export const favTransactions = [];
+export let favTransactions = [];
 
 export const getCours = async function (val) {
   const res = await fetch(`https://api.frankfurter.dev/v2/rates?quotes=${val}`);

@@ -72,6 +72,9 @@ const init = async function () {
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
+
+  renderFav.deleteFavorite(model.favTransactions);
+
   renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
   historyInfo.renderInfo(model.valChange);
   mainConvButtons.logConversion(putInLog);

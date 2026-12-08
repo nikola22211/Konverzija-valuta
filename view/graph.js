@@ -16,8 +16,8 @@ const renderChart = function (data) {
 
   const gradient = ctx.getContext("2d").createLinearGradient(0, 0, 0, 300);
 
-  gradient.addColorStop(0, "rgba(190, 255, 40, 0.5)");
-  gradient.addColorStop(1, "rgba(190, 255, 40, 0)");
+  gradient.addColorStop(0, "rgba(191, 255, 40, 0.89)");
+  gradient.addColorStop(1, "rgba(110, 121, 85, 0)");
 
   chart = new Chart(ctx, {
     type: "line",
@@ -35,7 +35,7 @@ const renderChart = function (data) {
           borderWidth: 2,
           fill: true,
 
-          tension: 0.3,
+          tension: 0.2,
 
           pointRadius: 0,
           pointHoverRadius: 5,
@@ -68,7 +68,7 @@ const renderChart = function (data) {
 
         y: {
           grid: {
-            color: "rgba(0, 0, 0, 0.27)",
+            color: "rgba(213, 213, 213, 0.27)",
           },
 
           ticks: {

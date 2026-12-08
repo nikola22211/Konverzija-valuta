@@ -48,7 +48,6 @@ class RenderCompare {
       const newFavObject = {
         cours1: rateBetween2.base,
         cours2: divCours.dataset.cours,
-        // rate: finalRate,
         amount: this._input1.value,
         tranferedAmount:
           (this._input1.value / finalRate) * +divCours.dataset.rate,
