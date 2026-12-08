@@ -7,9 +7,6 @@ class HistoryInfo {
   _valuta2 = document.querySelector(`.valc2`);
 
   renderInfo(data) {
-    console.log(`(((((((((())))))))))`);
-    console.log(data.length);
-
     const currentVal = data.find((el) => {
       return (
         el.base === this._valuta1.value && el.quote === this._valuta2.value
@@ -22,9 +19,9 @@ class HistoryInfo {
     this._changePercent.innerHTML = ``;
 
     const openHtml = `
-     <div class="his-div">OPEN</div><span class="hist-info">${currentVal.rate}</span>`;
+     <div class="his-div">OPEN</div><span class="hist-info">${currentVal.rate.toFixed(4)}</span>`;
     const lastHtml = `
-     <div class="his-div">LAST</div><span class="hist-info">${currentVal.newRate}</span>`;
+     <div class="his-div">LAST</div><span class="hist-info">${currentVal.newRate.toFixed(4)}</span>`;
     const changeHtml = `
      <div class="his-div">PERCENT</div><span class="hist-info ${currentVal.change <= 0 ? "conv-red" : "conv-green"}">
     ${currentVal.change.toFixed(4)}</span>`;

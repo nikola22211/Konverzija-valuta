@@ -57,7 +57,7 @@ const init = async function () {
   // PROPAGIRANJE ASYNC , AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);
-  liveMarkets.changeVal(fetchChange, model.valChange);
+  liveMarkets.changeVal(fetchChange, getOldCoursesControl, model.valChange);
   //
   mainConversion.convert(convertFun, model.valArr);
   mainConversion.convertDropDownRegister(

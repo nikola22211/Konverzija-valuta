@@ -300,7 +300,6 @@ header {
 }
 .btn-date:hover,
 .btn-date:active {
-  background-color: #cf711f;
   cursor: pointer;
 }
 .btns-date {
@@ -333,4 +332,7 @@ header {
 }
 .hidden {
   display: none;
+}
+.active {
+  background-color: #cef736;
 }

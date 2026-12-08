@@ -1,4 +1,5 @@
 import historyInfo from "./historyInfo.js";
+import historyCours from "./historyCours.js";
 
 class LiveMarkets {
   _container = document.querySelector(`.live-markets`);
@@ -9,17 +10,19 @@ class LiveMarkets {
     await handler(this._valuta1);
   }
 
-  changeVal(handler, data) {
+  changeVal(handler, handler2, data) {
     this._valuta1.addEventListener(`change`, async () => {
       data.length = 0;
       await handler(this._valuta1);
       this.renderHeaderChanges(data);
       historyInfo.renderInfo(data);
+      historyCours.getOldCoursesOnChange(handler2);
     });
 
     this._valuta2.addEventListener(`change`, () => {
       this.renderHeaderChanges(data);
       historyInfo.renderInfo(data);
+      historyCours.getOldCoursesOnChange(handler2);
     });
   }
 
