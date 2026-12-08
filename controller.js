@@ -21,7 +21,7 @@ const convertFun = function (val1, val2, amount) {
 };
 
 const putFavoriteInModel = function (favObject) {
-  model.favTransactions.push(favObject);
+  model.pushInFavTransactions(favObject);
   renderFav.renderFav(model.favTransactions);
 };
 
@@ -42,7 +42,6 @@ const fetchChange = async function (valuta1) {
 const getOldCoursesControl = async function (valuta1, valuta2, date) {
   await model.getHistoryCourses(valuta1, valuta2, date);
   graph.renderChart(model.historyVal);
-  console.log(model.historyVal);
 };
 
 const init = async function () {
