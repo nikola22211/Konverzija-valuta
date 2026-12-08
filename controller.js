@@ -16,7 +16,6 @@ const convertFun = function (val1, val2, amount) {
   const obj2 = model.valArr.find((el) => el.base === val2.value);
 
   const convertedAmount = (+amount.value / obj1.rate) * obj2.rate;
-  console.log(+amount.value);
   return convertedAmount;
 };
 
@@ -67,7 +66,7 @@ const init = async function () {
     model.valChange,
     model.valArr,
   );
-  mainConversion.switchCurrencies();
+
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
@@ -79,5 +78,6 @@ const init = async function () {
   mainConvButtons.logConversion(putInLog);
 
   graph.renderChart(model.historyVal);
+  mainConversion.switchCurrencies(getOldCoursesControl);
 };
 init();

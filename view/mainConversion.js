@@ -1,12 +1,15 @@
 import historyInfo from "./historyInfo.js";
 import liveMarkets from "./liveMarkets.js";
+import { helpDate } from "../helperFuns.js";
 
 class MainConversion {
   _valuta1 = document.querySelector(`.valc1`);
   _valuta2 = document.querySelector(`.valc2`);
   _input1 = document.querySelector(`.input1`);
   _outputVal = document.querySelector(`.output-val`);
+  _btns = document.querySelectorAll(`.btn-date`);
   _handlerFun;
+  _date;
 
   convert(handler, valArr) {
     this._input1.addEventListener(`input`, (e) => {
@@ -48,7 +51,7 @@ class MainConversion {
     });
   }
 
-  switchCurrencies() {
+  switchCurrencies(handler) {
     const btn = document.querySelector(`.btn-exc`);
     btn.addEventListener(`click`, (e) => {
       const pom = this._valuta1.value;
@@ -57,6 +60,16 @@ class MainConversion {
 
       this._input1.value = 0;
       this._outputVal.textContent = `0`;
+
+      this._date = helpDate(true, false, false);
+      ////////////////////
+      this._btns.forEach((el) => {
+        el.classList.remove(`active`);
+      });
+      const btnOneMonth = document.querySelector(`.one-month`);
+      btnOneMonth.classList.add(`active`);
+      /////////////////////
+      handler(this._valuta1, this._valuta2, this._date);
     });
   }
 

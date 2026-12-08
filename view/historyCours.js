@@ -1,5 +1,6 @@
 import { helpDate } from "../helperFuns.js";
 import graph from "./graph.js";
+import mainConversion from "./mainConversion.js";
 
 class HistoryCours {
   _container = document.querySelector(`.history`);
