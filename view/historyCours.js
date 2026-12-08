@@ -42,7 +42,6 @@ class HistoryCours {
 
       this._date = date2;
 
-      console.log(this._date);
       handler(this._valuta1, this._valuta2, this._date);
     });
   }

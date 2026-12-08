@@ -46,12 +46,16 @@ const getOldCoursesControl = async function (valuta1, valuta2, date) {
 const init = async function () {
   showHide.showHide();
 
-  const date = helpDate(true);
-
   for (const el of model.valArr) {
     await model.getCours(el.base.toLowerCase());
   }
 
+  ////////////////
+  const danas = Temporal.Now.plainDateISO();
+  const juce = danas.subtract({ days: 30 });
+  console.log(juce);
+
+  ///////////
   historyCours.getOldCourses(getOldCoursesControl);
 
   // PROPAGIRANJE ASYNC , AWAIT
@@ -66,6 +70,7 @@ const init = async function () {
     model.valChange,
     model.valArr,
   );
+  mainConversion.switchCurrencies(getOldCoursesControl);
 
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
@@ -77,7 +82,7 @@ const init = async function () {
   historyInfo.renderInfo(model.valChange);
   mainConvButtons.logConversion(putInLog);
 
+  console.log(model.historyVal);
   graph.renderChart(model.historyVal);
-  mainConversion.switchCurrencies(getOldCoursesControl);
 };
 init();

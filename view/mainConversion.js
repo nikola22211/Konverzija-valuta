@@ -1,6 +1,6 @@
-import historyInfo from "./historyInfo.js";
 import liveMarkets from "./liveMarkets.js";
 import { helpDate } from "../helperFuns.js";
+import historyInfo from "./historyInfo.js";
 
 class MainConversion {
   _valuta1 = document.querySelector(`.valc1`);
@@ -69,6 +69,7 @@ class MainConversion {
       const btnOneMonth = document.querySelector(`.one-month`);
       btnOneMonth.classList.add(`active`);
       /////////////////////
+
       handler(this._valuta1, this._valuta2, this._date);
     });
   }

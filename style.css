@@ -398,3 +398,6 @@ header {
   display: flex;
   gap: 35rem;
 }
+.size-6 {
+  width: 2rem;
+}
