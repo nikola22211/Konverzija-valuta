@@ -1,4 +1,5 @@
 import { helpDate } from "../helperFuns.js";
+import graph from "./graph.js";
 
 class HistoryCours {
   _container = document.querySelector(`.history`);
@@ -13,6 +14,7 @@ class HistoryCours {
 
   getOldCourses(handler) {
     this._date = helpDate(true, false, false);
+    handler(this._valuta1, this._valuta2, this._date);
 
     this._container.addEventListener(`click`, (e) => {
       const btn = e.target.closest(`.btn-date`);

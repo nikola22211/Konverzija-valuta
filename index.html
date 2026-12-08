@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="controller.js"></script>
     <title>Document</title>
   </head>
@@ -89,24 +90,29 @@
         <button class="nav-log nav-option nav4">log</button>
       </nav>
       <div class="nav-el history">
-        <div class="history-cours-info">
-          <div class="history-div open-div">
-            <!-- <div class="his-div">OPEN</div> -->
+        <div class="info-all">
+          <div class="history-cours-info">
+            <div class="history-div open-div">
+              <!-- <div class="his-div">OPEN</div> -->
+            </div>
+            <div class="history-div last-div">
+              <!-- <div class="his-div">LAST</div> -->
+            </div>
+            <div class="history-div change-div">
+              <!-- <div class="his-div">CHANGE</div> -->
+            </div>
+            <div class="history-div change-percent-div">
+              <!-- <div class="his-div">% CHANGE</div> -->
+            </div>
           </div>
-          <div class="history-div last-div">
-            <!-- <div class="his-div">LAST</div> -->
-          </div>
-          <div class="history-div change-div">
-            <!-- <div class="his-div">CHANGE</div> -->
-          </div>
-          <div class="history-div change-percent-div">
-            <!-- <div class="his-div">% CHANGE</div> -->
+          <div class="btns-date">
+            <a class="btn-date one-month active">1M</a>
+            <a class="btn-date three-months">3M</a>
+            <a class="btn-date one-year">1Y</a>
           </div>
         </div>
-        <div class="btns-date">
-          <a class="btn-date one-month active">1M</a>
-          <a class="btn-date three-months">3M</a>
-          <a class="btn-date one-year">1Y</a>
+        <div class="graph-div">
+          <canvas id="exchangeChart"></canvas>
         </div>
       </div>
       <div class="nav-el compare grid-many hidden">

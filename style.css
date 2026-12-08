@@ -309,7 +309,8 @@ header {
 }
 .history {
   display: flex;
-  gap: 25rem;
+  flex-direction: column;
+  gap: 2rem;
 }
 .his-div {
   font-size: 1.6rem;
@@ -335,4 +336,14 @@ header {
 }
 .active {
   background-color: #cef736;
+}
+.graph-div {
+  width: 100%;
+  height: 50rem;
+  background-color: #676666;
+  margin-bottom: 4rem;
+}
+.info-all {
+  display: flex;
+  gap: 35rem;
 }

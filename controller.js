@@ -9,6 +9,7 @@ import liveMarkets from "./view/liveMarkets.js";
 import historyInfo from "./view/historyInfo.js";
 import historyCours from "./view/historyCours.js";
 import { helpDate } from "./helperFuns.js";
+import graph from "./view/graph.js";
 
 const convertFun = function (val1, val2, amount) {
   const obj1 = model.valArr.find((el) => el.base === val1.value);
@@ -40,6 +41,7 @@ const fetchChange = async function (valuta1) {
 
 const getOldCoursesControl = async function (valuta1, valuta2, date) {
   await model.getHistoryCourses(valuta1, valuta2, date);
+  graph.renderChart(model.historyVal);
   console.log(model.historyVal);
 };
 
@@ -73,5 +75,7 @@ const init = async function () {
   renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
   historyInfo.renderInfo(model.valChange);
   mainConvButtons.logConversion(putInLog);
+
+  graph.renderChart(model.historyVal);
 };
 init();
