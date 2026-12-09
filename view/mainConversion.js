@@ -70,6 +70,7 @@ class MainConversion {
       btnOneMonth.classList.add(`active`);
       /////////////////////
 
+      historyInfo.renderBeforeGraph();
       handler2(this._valuta1);
       handler(this._valuta1, this._valuta2, this._date);
     });

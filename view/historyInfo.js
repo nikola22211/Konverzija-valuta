@@ -5,6 +5,7 @@ class HistoryInfo {
   _changePercent = document.querySelector(`.change-percent-div`);
   _valuta1 = document.querySelector(`.valc1`);
   _valuta2 = document.querySelector(`.valc2`);
+  _container = document.querySelector(`.before-graph`);
 
   renderInfo(data) {
     const currentVal = data.find((el) => {
@@ -32,6 +33,14 @@ class HistoryInfo {
     this._last.insertAdjacentHTML(`beforeend`, lastHtml);
     this._change.insertAdjacentHTML(`beforeend`, changeHtml);
     this._changePercent.insertAdjacentHTML(`beforeend`, changePercentHtml);
+  }
+
+  renderBeforeGraph() {
+    const html = `<p class="before-graph-val">${this._valuta1.value}/${this._valuta2.value}</p>
+    <p class="date-time">${Temporal.Now.plainDateISO()} ${new Date().getHours()}:00</p>`;
+
+    this._container.innerHTML = ``;
+    this._container.insertAdjacentHTML(`beforeend`, html);
   }
 }
 

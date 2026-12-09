@@ -17,12 +17,14 @@ class LiveMarkets {
       this.renderHeaderChanges(data);
       historyInfo.renderInfo(data);
       historyCours.getOldCoursesOnChange(handler2);
+      historyInfo.renderBeforeGraph();
     });
 
     this._valuta2.addEventListener(`change`, () => {
       this.renderHeaderChanges(data);
       historyInfo.renderInfo(data);
       historyCours.getOldCoursesOnChange(handler2);
+      historyInfo.renderBeforeGraph();
     });
   }
 

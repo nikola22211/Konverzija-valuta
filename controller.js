@@ -53,6 +53,9 @@ const init = async function () {
 
   historyCours.getOldCourses(getOldCoursesControl);
 
+  const date = new Date();
+  console.log(date.getHours());
+
   // PROPAGIRANJE ASYNC, AWAIT
   await liveMarkets.currentChange(fetchChange);
   liveMarkets.renderHeaderChanges(model.valChange);
@@ -73,8 +76,8 @@ const init = async function () {
 
   renderFav.deleteFavorite(model.favTransactions);
 
+  historyInfo.renderBeforeGraph();
   renderCompare.favButtonPressed(putFavoriteInModel, model.valArr);
-  historyInfo.renderInfo(model.valChange);
   mainConvButtons.logConversion(putInLog);
 
   console.log(model.historyVal);
