@@ -1,6 +1,7 @@
 import liveMarkets from "./liveMarkets.js";
 import { helpDate } from "../helperFuns.js";
 import historyInfo from "./historyInfo.js";
+import { valChange } from "../model.js";
 
 class MainConversion {
   _valuta1 = document.querySelector(`.valc1`);
@@ -50,7 +51,7 @@ class MainConversion {
     });
   }
 
-  switchCurrencies(handler, handler2) {
+  switchCurrencies(handler, handler2, valChange) {
     const btn = document.querySelector(`.btn-exc`);
     btn.addEventListener(`click`, (e) => {
       const pom = this._valuta1.value;
@@ -70,6 +71,7 @@ class MainConversion {
       /////////////////////
 
       historyInfo.renderBeforeGraph();
+      liveMarkets.renderHeaderChanges(valChange);
       handler2(this._valuta1);
       handler(this._valuta1, this._valuta2, this._date);
     });

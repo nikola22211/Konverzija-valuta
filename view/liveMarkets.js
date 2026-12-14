@@ -38,7 +38,6 @@ class LiveMarkets {
       );
     });
 
-    console.log(startingObj);
     if (!(startingObj.base === startingObj.quote)) {
       htmlStart += `
       <span class="${startingObj.changePercent <= 0 ? "conv-red" : "conv-green"}">${startingObj.changePercent.toFixed(2)}%</span>`;

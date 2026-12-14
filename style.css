@@ -301,7 +301,6 @@ header {
   color: #cef736;
 }
 .conv-varies {
-  display: inline-block;
   margin-left: 6rem;
   padding-right: 6rem;
   border-right: 1px solid #cef736;

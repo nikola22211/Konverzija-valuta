@@ -47,28 +47,48 @@ const getOldCoursesControl = async function (valuta1, valuta2, date) {
 const init = async function () {
   showHide.showHide();
 
+  //Azuriraju se model.valArr objekti iz niza, dodaje im se quote i rate
   for (const el of model.valArr) {
     await model.getCours(el.base.toLowerCase());
   }
 
+  //Pravi se lista istorije valuta sa izabranim DDM-dropDownMenu vrednostima
+  //stavlja se i listener na dugme za izbor koliko se ide u proslost, za pocetak
+  //se stavlja 3 meseca
   historyCours.getOldCourses(getOldCoursesControl);
 
-  const date = new Date();
-  console.log(date.getHours());
-
   // PROPAGIRANJE ASYNC, AWAIT
+  //Pravi se niz sa jucerasnjim i danasnjim vredsnostima valuta za prvvu izabranu
+  //valutu i za sve pojedinacno koje idu kao druge
   await liveMarkets.currentChange(fetchChange);
+  //Upisuju se u header promene valute iz fetchChangea
   liveMarkets.renderHeaderChanges(model.valChange);
+  //Za promenu prve valute ponovo se poziva fetchChange sa svim kao drugim
+  //Ova funkcija je zapravi dobila siru primenu gde sam stavio i history info
+  //da se azurira zajedno kada se promeni vrednost prve ili druge valute
+  //ali fetchChange se poziva samo za izmenu prve valute
   liveMarkets.changeVal(fetchChange, getOldCoursesControl, model.valChange);
-  //
+  //Ova funkcija menja u glavnom kontejneru valute iz prve izabrane u drugu
+  //poziva se convertFun iz kontrolera koji vrsi konverziju i vraca se
+  //vrednost u mainConversion i upisuje u output
   mainConversion.convert(convertFun, model.valArr);
+  //Ova funkcija isto vrsi konverziju ali pazi i na promenu valuta i DDM-a
+  //takodje i poziva liveMarkets i menja u fetchChange-u valutu koja je glavna za
+  //jucerasnje vrednosti
+  //(nisam siguran da je liveMarkets sa razlogom pozvan)
   mainConversion.convertDropDownRegister(
     convertFun,
     fetchChange,
     model.valChange,
     model.valArr,
   );
-  mainConversion.switchCurrencies(getOldCoursesControl, fetchChange);
+
+  //
+  mainConversion.switchCurrencies(
+    getOldCoursesControl,
+    fetchChange,
+    model.valChange,
+  );
 
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
