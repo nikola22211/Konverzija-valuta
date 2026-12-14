@@ -29,7 +29,6 @@ class LiveMarkets {
   }
 
   async renderHeaderChanges(data) {
-    //(handler,data)
     let htmlStart = `<span class="live-market">live markets</span>`;
 
     const startingObj = data.find((el) => {
@@ -57,6 +56,10 @@ class LiveMarkets {
     this._container.innerHTML = ``;
     this._container.insertAdjacentHTML(`beforeend`, htmlStart);
     this._container.insertAdjacentHTML(`beforeend`, html);
+    console.log(
+      "BROJ PAROVA:",
+      this._container.querySelectorAll(".conv-varies").length,
+    );
   }
 }
 

@@ -27,7 +27,7 @@ class MainConversion {
     });
   }
 
-  convertDropDownRegister(handler, handler2, valChange, valArr) {
+  convertDropDownRegister(handler, handler2, valArr) {
     this._valuta1.addEventListener(`change`, () => {
       this.helperFun(handler, valArr);
       liveMarkets.currentChange(handler2);
@@ -53,7 +53,7 @@ class MainConversion {
 
   switchCurrencies(handler, handler2, valChange) {
     const btn = document.querySelector(`.btn-exc`);
-    btn.addEventListener(`click`, (e) => {
+    btn.addEventListener(`click`, async (e) => {
       const pom = this._valuta1.value;
       this._valuta1.value = this._valuta2.value;
       this._valuta2.value = pom;
@@ -66,14 +66,15 @@ class MainConversion {
       this._btns.forEach((el) => {
         el.classList.remove(`active`);
       });
+      console.log(valChange);
       const btnOneMonth = document.querySelector(`.one-month`);
       btnOneMonth.classList.add(`active`);
       /////////////////////
 
       historyInfo.renderBeforeGraph();
-      liveMarkets.renderHeaderChanges(valChange);
       handler2(this._valuta1);
-      handler(this._valuta1, this._valuta2, this._date);
+      await handler(this._valuta1, this._valuta2, this._date);
+      liveMarkets.renderHeaderChanges(valChange);
     });
   }
 

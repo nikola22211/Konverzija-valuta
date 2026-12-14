@@ -58,12 +58,12 @@ const init = async function () {
   historyCours.getOldCourses(getOldCoursesControl);
 
   // PROPAGIRANJE ASYNC, AWAIT
-  //Pravi se niz sa jucerasnjim i danasnjim vredsnostima valuta za prvvu izabranu
+  //Pravi se niz sa jucerasnjim i danasnjim vrednostima valuta za prvu izabranu
   //valutu i za sve pojedinacno koje idu kao druge
   await liveMarkets.currentChange(fetchChange);
   //Upisuju se u header promene valute iz fetchChangea
   liveMarkets.renderHeaderChanges(model.valChange);
-  //Za promenu prve valute ponovo se poziva fetchChange sa svim kao drugim
+  //Za promenu prve valute ponovo se poziva fetchChange sa svim valutama kao drugim
   //Ova funkcija je zapravi dobila siru primenu gde sam stavio i history info
   //da se azurira zajedno kada se promeni vrednost prve ili druge valute
   //ali fetchChange se poziva samo za izmenu prve valute
@@ -76,12 +76,7 @@ const init = async function () {
   //takodje i poziva liveMarkets i menja u fetchChange-u valutu koja je glavna za
   //jucerasnje vrednosti
   //(nisam siguran da je liveMarkets sa razlogom pozvan)
-  mainConversion.convertDropDownRegister(
-    convertFun,
-    fetchChange,
-    model.valChange,
-    model.valArr,
-  );
+  mainConversion.convertDropDownRegister(convertFun, fetchChange, model.valArr);
 
   //
   mainConversion.switchCurrencies(
