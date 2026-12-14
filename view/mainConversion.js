@@ -21,8 +21,7 @@ class MainConversion {
       this._handlerFun = handler;
       const res = handler(this._valuta1, this._valuta2, this._input1);
 
-      const format = valArr.find((el) => el.format === this._valuta2.value);
-
+      const format = valArr.find((el) => el.base === this._valuta2.value);
       this._outputVal.textContent = new Intl.NumberFormat(format).format(res);
     });
   }
@@ -78,7 +77,7 @@ class MainConversion {
 
   helperFun(handler, valArr) {
     const res = handler(this._valuta1, this._valuta2, this._input1);
-    const format = valArr.find((el) => el.format === this._valuta2.value);
+    const format = valArr.find((el) => el.base === this._valuta2.value);
     this._outputVal.textContent = new Intl.NumberFormat(format).format(res);
   }
 
