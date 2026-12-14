@@ -10,7 +10,7 @@ class LiveMarkets {
     await handler(this._valuta1, this._valuta2);
   }
 
-  changeVal(handler, handler2, data) {
+  changeVal(handler, handler2, handler3, data) {
     this._valuta1.addEventListener(`change`, async () => {
       data.length = 0;
       await handler(this._valuta1, this._valuta2);
