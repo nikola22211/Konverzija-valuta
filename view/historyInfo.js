@@ -20,12 +20,12 @@ class HistoryInfo {
     this._changePercent.innerHTML = ``;
 
     const openHtml = `
-     <div class="his-div">OPEN</div><span class="hist-info">${currentVal.rate.toFixed(4)}</span>`;
+     <div class="his-div">OPEN</div><span class="hist-info">${currentVal.rate.toFixed(5)}</span>`;
     const lastHtml = `
-     <div class="his-div">LAST</div><span class="hist-info">${currentVal.newRate.toFixed(4)}</span>`;
+     <div class="his-div">LAST</div><span class="hist-info">${currentVal.newRate.toFixed(5)}</span>`;
     const changeHtml = `
      <div class="his-div">PERCENT</div><span class="hist-info ${currentVal.change <= 0 ? "conv-red" : "conv-green"}">
-    ${currentVal.change.toFixed(4)}</span>`;
+    ${currentVal.change.toFixed(5)}</span>`;
     const changePercentHtml = `
      <div class="his-div">% PERCENT</div><span class="hist-info ${currentVal.change <= 0 ? "conv-red" : "conv-green"}">
     ${currentVal.change >= 0 ? "▲+" : "▼"}${currentVal.changePercent.toFixed(2)}</span>`;

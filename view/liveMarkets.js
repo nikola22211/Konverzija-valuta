@@ -7,13 +7,13 @@ class LiveMarkets {
   _valuta2 = document.querySelector(`.valc2`);
 
   async currentChange(handler) {
-    await handler(this._valuta1);
+    await handler(this._valuta1, this._valuta2);
   }
 
   changeVal(handler, handler2, data) {
     this._valuta1.addEventListener(`change`, async () => {
       data.length = 0;
-      await handler(this._valuta1);
+      await handler(this._valuta1, this._valuta2);
       this.renderHeaderChanges(data);
       historyInfo.renderInfo(data);
       historyCours.getOldCoursesOnChange(handler2);
@@ -43,6 +43,7 @@ class LiveMarkets {
     }
 
     const html = data
+      .filter((el) => el.base === this._valuta1.value)
       .filter((el) => el.base !== el.quote)
       .map((el) => {
         return `<span class="conv-varies">${el.base}/${el.quote} ${el.rate.toFixed(4)} 
