@@ -70,7 +70,8 @@ const init = async function () {
   liveMarkets.renderHeaderChanges(model.valChange);
   //Ova funkcija je zapravi dobila siru primenu gde sam stavio i history info
   //da se azurira zajedno kada se promeni vrednost prve ili druge valute
-  //ali fetchChange se poziva samo za izmenu prve valute
+  //ali fetchChange se poziva samo za izmenu prve valute jer on onda
+  //azurira i moguce vrednosti druge valute
   liveMarkets.changeVal(fetchChange, getOldCoursesControl, model.valChange);
   //Ova funkcija menja u glavnom kontejneru valute iz prve izabrane u drugu
   //poziva se convertFun iz kontrolera koji vrsi konverziju i vraca se
@@ -79,16 +80,16 @@ const init = async function () {
   //Ova funkcija isto vrsi konverziju ali pazi i na promenu valuta i DDM-a
   //takodje i poziva liveMarkets i menja u fetchChange-u valutu koja je glavna za
   //jucerasnje vrednosti
-  //(nisam siguran da je liveMarkets sa razlogom pozvan)
   mainConversion.convertDropDownRegister(convertFun, fetchChange, model.valArr);
 
-  //
+  //Za dugme za razmenu valuta ona vrsi azuriranje grafikona i live marketsa
   mainConversion.switchCurrencies(
     getOldCoursesControl,
     fetchChange,
     model.valChange,
   );
 
+  //Ove nema potrebe objasnjavati
   mainConversion.addingToCompare1(compareAll);
   mainConversion.addingToCompare2(compareAll);
   mainConvButtons.putInFavorites(putFavoriteInModel, model.valArr);
