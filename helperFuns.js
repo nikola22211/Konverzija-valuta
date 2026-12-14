@@ -9,7 +9,6 @@ export const helpDate = function (oneMonth, threeMonths, oneYear) {
     beforeTime = today.subtract({ years: 1 });
   }
 
-  console.log(beforeTime);
   return beforeTime;
 };
 
